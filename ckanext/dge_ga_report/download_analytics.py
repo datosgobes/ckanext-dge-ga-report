@@ -262,14 +262,6 @@ class DownloadAnalytics(object):
         },
         {
             'key': 'section',
-            'name': 'documentacion',
-            'seccions2_regex': '^(infografias|infographics|infografies|infografiak|informes y guias|reports and guides|informes i guies|informes e guias|informeak eta gidak|ejercicios de datos|data exercises|exercicis de dades|exercicios de datos|datuen erabilerak|conocimiento|knowledge|coneixement|conecemento|ezagutzaren|informes y estudios|reports and studies|informes i estudis|informes e estudos|txostenak eta ikerketak|guias|guides|guies|gidak|materiales formativos|training materials|materials formatius|materiais formativos|prestakuntza materialak|normativas y estrategias|regulations and strategies|normatives i estrategies|normativa e estratexias|araudia eta estrategiak)$',
-            'exluded_url_regex': [],
-            'metrics': 'eventCount',
-            'sort': True
-        },
-        {
-            'key': 'section',
             'name': 'aplicaciones',
             'seccions2_regex': '^(aplicaciones|applications|aplicacions|aplikazioak)$',
             'exluded_url_regex': [],
@@ -377,30 +369,6 @@ class DownloadAnalytics(object):
             'key': 'section',
             'name': 'sectores',
             'seccions2_regex': '^(sectores|sectors|sektoreak)$',
-            'excluded_url_regex': [],
-            'metrics': 'eventCount',
-            'sort': True
-        },
-        {
-            'key': 'section',
-            'name': 'ejercicios-datos',
-            'seccions2_regex': '^(ejercicios de datos|data exercises|exercicis de dades|exercicios de datos|datuen erabilerak)$',
-            'excluded_url_regex': [],
-            'metrics': 'eventCount',
-            'sort': True
-        },
-        {
-            'key': 'section',
-            'name': 'infografias',
-            'seccions2_regex': '^(infografias|infographics|infografies|infografiak)$',
-            'excluded_url_regex': [],
-            'metrics': 'eventCount',
-            'sort': True
-        },
-        {
-            'key': 'section',
-            'name': 'informes-guias',
-            'seccions2_regex': '^(informes y guias|reports and guides|informes i guies|informes e guias|informeak eta gidak|conocimiento|knowledge|coneixement|conecemento|ezagutzaren|informes y estudios|reports and studies|informes i estudis|informes e estudos|txostenak eta ikerketak|guias|guides|guies|gidak|materiales formativos|training materials|materials formatius|materiais formativos|prestakuntza materialak|normativas y estrategias|regulations and strategies|normatives i estrategies|normativa e estratexias|araudia eta estrategiak)$',
             'excluded_url_regex': [],
             'metrics': 'eventCount',
             'sort': True
@@ -684,7 +652,47 @@ class DownloadAnalytics(object):
             'excluded_url_regex': [],
             'metrics': 'eventCount',
             'sort': True
-        }
+        },
+        {
+            'key': 'section',
+            'name': 'materiales-formativos',
+            'seccions2_regex': '^(materiales formativos|training materials|materiais formativos|materials formatius|prestakuntza-materialak)$',
+            'excluded_url_regex': [],
+            'metrics': 'eventCount',
+            'sort': True
+        },
+        {
+            'key': 'section',
+            'name': 'infographics',
+            'seccions2_regex': '^(infografias|infographics|infografies|infografias|infografiak)$',
+            'excluded_url_regex': [],
+            'metrics': 'eventCount',
+            'sort': True
+        },
+        {
+            'key': 'section',
+            'name': 'ejercicios-de-datos',
+            'seccions2_regex': '^(ejercicios de datos|data exercises|exercicis de dades|exercicios de datos|datuen erabilerak)$',
+            'excluded_url_regex': [],
+            'metrics': 'eventCount',
+            'sort': True
+        },
+        {
+            'key': 'section',
+            'name': 'guias-e-informes',
+            'seccions2_regex': '^(guias e informes|guides and reports|guies i informes|guias e informes|gidak eta txostenak)$',
+            'excluded_url_regex': [],
+            'metrics': 'eventCount',
+            'sort': True
+        },
+        {
+            'key': 'section',
+            'name': 'videos',
+            'seccions2_regex': '^(videos|videos|videos|videos|bideoak)$',
+            'excluded_url_regex': [],
+            'metrics': 'eventCount',
+            'sort': True
+        },
     ]
 
     RESOURCE_EVENTS = [

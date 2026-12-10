@@ -567,17 +567,22 @@ def generar_csv_visitas_publico_contenido():
     SELECT
   		  year_month AS date,
   		  SUM(CASE WHEN key_value = 'aplicaciones' THEN sessions ELSE 0 END) AS aplicaciones,
-  		  SUM(CASE WHEN key_value = 'documentacion' THEN sessions ELSE 0 END) AS documentacion,
   		  SUM(CASE WHEN key_value = 'empresas-reutilizadoras' THEN sessions ELSE 0 END) as "empresas-reutilizadoras",
   		  SUM(CASE WHEN key_value = 'entrevistas' THEN sessions ELSE 0 END) AS entrevistas,
 		  SUM(CASE WHEN key_value = 'eventos' THEN sessions ELSE 0 END) AS eventos,
   		  SUM(CASE WHEN key_value = 'iniciativas' THEN sessions ELSE 0 END) AS iniciativas,
 		  SUM(CASE WHEN key_value = 'noticias' THEN sessions ELSE 0 END) AS noticias,
 		  SUM(CASE WHEN key_value = 'peticiones-datos' THEN sessions ELSE 0 END) AS "peticiones-datos",
-		  SUM(CASE WHEN key_value = 'blog_blog' THEN sessions ELSE 0 END) AS blog_blog
+		  SUM(CASE WHEN key_value = 'blog_blog' THEN sessions ELSE 0 END) AS blog_blog,
+          SUM(CASE WHEN key_value = 'infographics' THEN sessions ELSE 0 END) AS infografias,
+          SUM(CASE WHEN key_value = 'videos' THEN sessions ELSE 0 END) AS videos,
+          SUM(CASE WHEN key_value = 'ejercicios-de-datos' THEN sessions ELSE 0 END) AS "ejercicios-de-datos",
+          SUM(CASE WHEN key_value = 'materiales-formativos' THEN sessions ELSE 0 END) AS "materiales-formativos",
+          SUM(CASE WHEN key_value = 'guias-e-informes' THEN sessions ELSE 0 END) AS "guias-e-informes"          
 		FROM dge_ga_visits
 		WHERE key_value IN ('aplicaciones', 'blog_blog', 'empresas-reutilizadoras', 'entrevistas', 'eventos',
-		  'documentacion', 'iniciativas', 'noticias', 'peticiones-datos'
+		  'iniciativas', 'noticias', 'peticiones-datos', 'infographics', 'videos', 'ejercicios-de-datos',
+          'materiales-formativos', 'guias-e-informes'
 		)
 		GROUP BY year_month
 		ORDER BY year_month;
@@ -1350,7 +1355,6 @@ def generar_csv_contenido_por_tipo_administracion():
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'blog' THEN 'Blog'
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'peticion_de_datos' THEN 'Consulta de disponiblidad de datos'
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'desafio_aporta' THEN 'Desafío Aporta'
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'documentacion' THEN 'Documentación'
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'empresa_reutilizadora' THEN 'Empresa reutilizadora'
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'entrevista' THEN 'Entrevista'
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'evento' THEN 'Evento'
@@ -1360,6 +1364,11 @@ def generar_csv_contenido_por_tipo_administracion():
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'ponentes_aporta' THEN 'Ponentes Aporta'
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'page' THEN 'Página'
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'sectores' THEN 'Sectores'
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'infografia' THEN 'Infografías'
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'video' THEN 'Vídeos'
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'ejercicio_de_datos' THEN 'Ejercicios de datos'
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'documentacion' THEN 'Materiales formativos'
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'guia_informe' THEN 'Guías e informes'
         ELSE CONVERT(n.`type` USING utf8mb4)
     END AS "Tipo de contenido",
     COUNT(DISTINCT nfd.nid) AS "Número de contenidos"
@@ -1372,16 +1381,20 @@ def generar_csv_contenido_por_tipo_administracion():
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'blog' THEN 2
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'peticion_de_datos' THEN 3
         WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'desafio_aporta' THEN 4
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'documentacion' THEN 5
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'empresa_reutilizadora' THEN 6
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'entrevista' THEN 7
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'evento' THEN 8
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'faq' THEN 9
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'iniciativa' THEN 10
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'noticia' THEN 11
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'ponentes_aporta' THEN 12
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'page' THEN 13
-        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'sectores' THEN 14
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'empresa_reutilizadora' THEN 5
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'entrevista' THEN 6
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'evento' THEN 7
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'faq' THEN 8
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'iniciativa' THEN 9
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'noticia' THEN 10
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'ponentes_aporta' THEN 11
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'page' THEN 12
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'sectores' THEN 13
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'infografia' THEN 14
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'video' THEN 15
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'ejercicio_de_datos' THEN 16
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'documentacion' THEN 17
+        WHEN CONVERT(n.`type` USING utf8mb4) COLLATE utf8mb4_unicode_ci = 'guia_informe' THEN 18
         ELSE 99
     END;
     """)
